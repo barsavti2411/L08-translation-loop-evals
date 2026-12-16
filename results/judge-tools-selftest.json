@@ -1,0 +1,15 @@
+{
+  "original": "Dr. Cohen did not approve the budget for 2025, because the report arrived late.",
+  "R1": "Dr. Cohen did not approve the 2025 budget because the report came late.",
+  "R3": "Dr. Kahn approved the budget for 2025, although the report arrived late.",
+  "original_vs_R1": {
+    "levenshtein_sim": 0.734177,
+    "cosine_sim": 0.983826,
+    "cosine_dist": 0.016174
+  },
+  "original_vs_R3": {
+    "levenshtein_sim": 0.759494,
+    "cosine_sim": 0.684516,
+    "cosine_dist": 0.315484
+  }
+}

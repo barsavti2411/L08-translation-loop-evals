@@ -1,0 +1,11 @@
+{
+  "score": 1,
+  "meaning_preserved": false,
+  "names_ok": false,
+  "numbers_ok": true,
+  "negation_ok": false,
+  "invented": false,
+  "cosine_sim": 0.684516,
+  "levenshtein_sim": 0.759494,
+  "reason": "Meaning is reversed: 'did not approve' is flipped to 'approved' and the causal 'because' is changed to concessive 'although'. The name 'Dr. Cohen' is altered to 'Dr. Kahn', while the year '2025' and 'the report arrived late' match."
+}
