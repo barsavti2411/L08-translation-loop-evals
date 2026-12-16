@@ -29,7 +29,7 @@ def main():
         print("Awaiting human labels in human.csv")
         return
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(1,2,figsize=(8,4),layout="constrained")
+    fig, axes = plt.subplots(1,2,figsize=(9,5),layout="constrained")
     lines = [f"# Human comparison ({len(labels)}/10 labeled)", "",
              "| Predictor | TP | FP | FN | TN | Accuracy | Precision | Recall |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
@@ -44,14 +44,18 @@ def main():
         (tp,fn),(fp,tn) = matrix
         lines.append(f"| {name} | {tp} | {fp} | {fn} | {tn} | {ratio(tp+tn,len(labels))} | {ratio(tp,tp+fp)} | {ratio(tp,tp+fn)} |")
         ax.imshow(matrix,cmap="Blues",vmin=0,vmax=len(labels))
-        ax.set(title=name,xlabel="Predicted",ylabel="Human")
+        ax.set(title=name, ylabel="Human", xlabel=(
+            f"Predicted\nAccuracy {ratio(tp+tn,len(labels))}    "
+            f"Precision {ratio(tp,tp+fp)}    Recall {ratio(tp,tp+fn)}"))
         ax.set_xticks([0,1],["Kept","Lost"])
         ax.set_yticks([0,1],["Kept","Lost"])
         for i in range(2):
             for j in range(2):
-                ax.text(j,i,matrix[i][j],ha="center",va="center",color="white" if matrix[i][j]>len(labels)/2 else "black")
+                label = (("TP","FN"),("FP","TN"))[i][j]
+                ax.text(j,i,f"{label}\n{matrix[i][j]}",ha="center",va="center",color="white" if matrix[i][j]>len(labels)/2 else "black")
     Path("confusion.md").write_text("\n".join(lines)+"\n",encoding="utf8")
     fig.savefig("confusion.png",dpi=150)
+    print("\n".join(lines))
 
 if __name__ == "__main__":
     main()

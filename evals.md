@@ -20,7 +20,9 @@ Keep A for now. Neither [paired test](ab.md) supported B. One B output (t3, 40% 
 | A | 1,102,523 | 851,712 | 11,746 | 294,742 |
 | B | 1,109,024 | 907,776 | 11,256 | 296,044 |
 
-The first two completed loops per version (10%) consumed 222,991 tokens. The remaining 90% consumed 2,011,558. Across 160 calls, input accounted for 98.97% and output 1.03%. Translation used 73.56% and judging 26.44%. Cached input and reasoning are already included. The standalone probe is excluded. ChatGPT login returned no per-call USD charges, so costs and any dollar split remain unknown. Parallel loop seconds overlap.
+The first two completed loops per version (10%) consumed 222,991 tokens. The remaining 90% consumed 2,011,558. Across 160 calls, input accounted for 98.97% and output 1.03%. Translation used 73.56% and judging 26.44%. Cached input and reasoning are already included. The standalone probe is excluded. **Dollar costs and cost split (USD) — N/A.** Subscription-based ChatGPT usage provided no per-call charges. Parallel loop seconds overlap.
+
+[Noise graph](results/noise-A.png) · [Verification screenshot](screenshots/loops.png) · [Analysis screenshot](screenshots/analysis.png)
 
 ## Homework
 

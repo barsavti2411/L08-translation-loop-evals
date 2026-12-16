@@ -4,6 +4,8 @@ Can a professional translation prompt protect facts when the input is damaged? A
 
 ![Mean scores by noise mechanism and probability](results/noise-A.png)
 
+**Dollar costs (USD) — N/A.** Subscription-based ChatGPT usage provided token counts without per-call charges. Blank CSV costs and null log costs mean unavailable.
+
 ## Two findings from A
 
 1. Word replacement caused larger losses at 40%. Mean cosine was 0.458 for word noise versus 0.712 for character noise. The corresponding judge scores were 1.00 and 1.75 out of 5.
