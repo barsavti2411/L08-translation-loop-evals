@@ -11,7 +11,7 @@ Four passages × five input conditions × two prompts yielded 40 loops. Seed 42 
 | A | 2.15 | 0.75029 | 0.61157 | 473.21 |
 | B | 1.95 | 0.73930 | 0.58505 | 470.31 |
 
-Keep A for now. Neither [paired test](ab.md) supported B. One B output (t3, 40% character noise) reported that faithful translation was impossible. We retained it as an outcome. Cosine can miss polarity or factual errors. Character similarity penalizes paraphrases. The judge sees both metrics and may be influenced by them. Its ordinal scores lack human calibration. Four repeatedly measured passages, a single corruption seed and one generation per cell limit generalization.
+Keep A for now. Neither [paired test](ab.md) supported B. One B output (t3, 40% character noise) reported that faithful translation was impossible. We retained it as an outcome. Cosine can miss polarity or factual errors. Character similarity penalizes paraphrases. The judge sees both metrics and may be influenced by them. The human review tested only the binary decision. Four repeatedly measured passages, a single corruption seed and one generation per cell limit generalization.
 
 ## 10/90 audit
 
@@ -24,6 +24,12 @@ The first two completed loops per version (10%) consumed 222,991 tokens. The rem
 
 [Noise graph](results/noise-A.png) · [Verification screenshot](screenshots/loops.png) · [Analysis screenshot](screenshots/analysis.png)
 
+## Blind human evaluation
+
+The judge’s meaning-preserved flag and cosine ≥ 0.85 each matched all ten [blind human labels](human.csv) from A. Each had 3 true positives, 7 true negatives and no errors. Accuracy, precision and recall were all 100% for both methods. All three positives were clean inputs, so this sample cannot show how well either method recognizes preserved meaning under noise.
+
+[Human comparison](confusion.md) · [Matrices](confusion.png) · [Execution screenshot](screenshots/confusion.png)
+
 ## Homework
 
-Collect ten blind labels, compare judge meaning preservation and cosine ≥ 0.85 with human decisions, then inspect false positives for changed facts. Repeat with more independent texts and seeds before changing prompts.
+Collect additional independent ratings for noisy examples that retain meaning. Repeat with more texts and seeds before changing prompts.
